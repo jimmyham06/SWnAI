@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vibe & Focus Studio</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Pretendard:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-gradient: linear-gradient(135deg, #0f172a 0%, #1e1b4b 50%, #311042 100%);
+      --card-bg: rgba(255, 255, 255, 0.08);
+      --card-border: rgba(255, 255, 255, 0.16);
+      --text-main: #f8fafc;
+      --text-sub: #cbd5e1;
+      --accent: #38bdf8;
+      --accent-glow: rgba(56, 189, 248, 0.4);
+      --input-bg: rgba(15, 23, 42, 0.5);
+    }
+
+    [data-theme="cafe"] {
+      --bg-gradient: linear-gradient(135deg, #f5ebe0 0%, #e3d5ca 50%, #d5bdaf 100%);
+      --card-bg: rgba(255, 255, 255, 0.65);
+      --card-border: rgba(127, 85, 57, 0.2);
+      --text-main: #3d2c2e;
+      --text-sub: #6f5e5c;
+      --accent: #b08968;
+      --accent-glow: rgba(176, 137, 104, 0.35);
+      --input-bg: rgba(255, 255, 255, 0.7);
+    }
+
+    [data-theme="neon"] {
+      --bg-gradient: linear-gradient(135deg, #09090b 0%, #1a0b2e 50%, #2d0b4e 100%);
+      --card-bg: rgba(24, 24, 37, 0.7);
+      --card-border: rgba(236, 72, 153, 0.35);
+      --text-main: #fdf2f8;
+      --text-sub: #f472b6;
+      --accent: #ec4899;
+      --accent-glow: rgba(236, 72, 153, 0.5);
+      --input-bg: rgba(9, 9, 11, 0.6);
+    }
+
+    [data-theme="minimal"] {
+      --bg-gradient: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+      --card-bg: rgba(255, 255, 255, 0.85);
+      --card-border: rgba(148, 163, 184, 0.3);
+      --text-main: #0f172a;
+      --text-sub: #475569;
+      --accent: #2563eb;
+      --accent-glow: rgba(37, 99, 235, 0.25);
+      --input-bg: rgba(241, 245, 249, 0.9);
+    }
+
+    * {
+      box-sizing: border-box;
+      transition: background 0.4s ease, color 0.3s ease, border-color 0.3s ease;
+    }
+
+    body {
+      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg-gradient);
+      color: var(--text-main);
+      min-height: 100vh;
+      margin: 0;
+      padding: 1.5rem;
+    }
+
+    .mono {
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .glass-card {
+      background: var(--card-bg);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--card-border);
+      border-radius: 1.25rem;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.12);
+    }
+
+    .accent-btn {
+      background: var(--accent);
+      color: #fff;
+      box-shadow: 0 4px 14px var(--accent-glow);
+    }
+
+    .accent-btn:hover {
+      filter: brightness(1.1);
+      transform: translateY(-1px);
+    }
+
+    input[type="range"] {
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
+    .custom-input {
+      background: var(--input-bg);
+      border: 1px solid var(--card-border);
+      color: var(--text-main);
+    }
+
+    .custom-input::placeholder {
+      color: var(--text-sub);
+      opacity: 0.7;
+    }
+
+    .custom-input:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    .theme-btn.active {
+      border-color: var(--accent);
+      box-shadow: 0 0 12px var(--accent-glow);
+      font-weight: 700;
+    }
+  </style>
+</head>
+<body data-theme="dawn" class="flex flex-col items-center justify-between">
+  <div class="w-full max-w-6xl mx-auto">
+    <!-- Header & Theme Switcher -->
+    <header class="flex flex-col sm:flex-row items-center justify-between gap-4 mb-8">
+      <div>
+        <h1 class="text-2xl sm:text-3xl font-bold tracking-tight flex items-center gap-2">
+          <span>✨ Vibe & Focus Studio</span>
+        </h1>
+        <p class="text-sm mt-1" style="color: var(--text-sub);">나만의 공간과 사운드로 몰입의 흐름을 만들어보세요</p>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2">
+        <button onclick="setTheme('dawn')" id="btn-dawn" class="theme-btn active glass-card px-3.5 py-2 text-xs sm:text-sm cursor-pointer">🌙 새벽 코딩</button>
+        <button onclick="setTheme('cafe')" id="btn-cafe" class="theme-btn glass-card px-3.5 py-2 text-xs sm:text-sm cursor-pointer">☕ 햇살 카페</button>
+        <button onclick="setTheme('neon')" id="btn-neon" class="theme-btn glass-card px-3.5 py-2 text-xs sm:text-sm cursor-pointer">⚡ 네온 신스</button>
+        <button onclick="setTheme('minimal')" id="btn-minimal" class="theme-btn glass-card px-3.5 py-2 text-xs sm:text-sm cursor-pointer">🤍 미니멀</button>
+      </div>
+    </header>
+
+    <!-- Main Dashboard Grid -->
+    <main class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+      <!-- Left Column: Pomodoro Timer & Ambient Sound Mixer -->
+      <div class="lg:col-span-5 flex flex-col gap-6">
+        <!-- Pomodoro Card -->
+        <section class="glass-card p-6 flex flex-col items-center text-center">
+          <div class="flex items-center gap-2 mb-4">
+            <button onclick="switchMode('focus')" id="mode-focus" class="px-3 py-1 rounded-full text-xs font-semibold accent-btn cursor-pointer">집중 25분</button>
+            <button onclick="switchMode('break')" id="mode-break" class="px-3 py-1 rounded-full text-xs font-semibold glass-card cursor-pointer">휴식 5분</button>
+          </div>
+
+          <div id="timer-display" class="mono text-6xl sm:text-7xl font-bold my-4 tracking-wider">25:00</div>
+          <p id="timer-status" class="text-xs mb-6" style="color: var(--text-sub);">준비되셨나요? 시작 버튼을 눌러 몰입을 시작하세요.</p>
+
+          <div class="flex items-center gap-3 w-full max-w-xs">
+            <button onclick="toggleTimer()" id="start-btn" class="flex-1 py-2.5 rounded-xl font-semibold text-sm accent-btn cursor-pointer">시작</button>
+            <button onclick="resetTimer()" class="px-4 py-2.5 rounded-xl font-semibold text-sm glass-card cursor-pointer">초기화</button>
+          </div>
+        </section>
+
+        <!-- Ambient Sound Mixer Card -->
+        <section class="glass-card p-6">
+          <div class="flex items-center justify-between mb-4">
+            <h2 class="text-lg font-bold flex items-center gap-2">🎧 사운드 믹서</h2>
+            <button onclick="stopAllSounds()" class="text-xs px-2.5 py-1 rounded-lg glass-card cursor-pointer hover:opacity-80">모두 끄기</button>
+          </div>
+          <p class="text-xs mb-5" style="color: var(--text-sub);">슬라이더를 조절해 원하는 백색소음을 실시간 합성합니다.</p>
+
+          <div class="space-y-4">
+            <div class="flex items-center justify-between gap-4">
+              <span class="text-sm font-medium w-24">🌧️ 빗소리</span>
+              <input type="range" id="vol-rain" min="0" max="100" value="0" oninput="updateSound('rain', this.value)" class="flex-1">
+              <span id="label-rain" class="mono text-xs w-9 text-right">0%</span>
+            </div>
+
+            <div class="flex items-center justify-between gap-4">
+              <span class="text-sm font-medium w-24">🌊 파도 소리</span>
+              <input type="range" id="vol-wave" min="0" max="100" value="0" oninput="updateSound('wave', this.value)" class="flex-1">
+              <span id="label-wave" class="mono text-xs w-9 text-right">0%</span>
+            </div>
+
+            <div class="flex items-center justify-between gap-4">
+              <span class="text-sm font-medium w-24">🔥 모닥불</span>
+              <input type="range" id="vol-fire" min="0" max="100" value="0" oninput="updateSound('fire', this.value)" class="flex-1">
+              <span id="label-fire" class="mono text-xs w-9 text-right">0%</span>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- Right Column: Todo List & Quick Memo -->
+      <div class="lg:col-span-7 flex flex-col gap-6">
+        <!-- Todo List Card -->
+        <section class="glass-card p-6">
+          <div class="flex items-center justify-between mb-4">
+            <h2 class="text-lg font-bold">✅ 오늘의 집중 목표</h2>
+            <span id="todo-count" class="text-xs px-2.5 py-1 rounded-full glass-card">0 / 0 완료</span>
+          </div>
+
+          <form onsubmit="addTodo(event)" class="flex gap-2 mb-4">
+            <input type="text" id="todo-input" placeholder="완료할 작업을 입력하세요..." class="custom-input flex-1 px-4 py-2.5 rounded-xl text-sm">
+            <button type="submit" class="accent-btn px-5 py-2.5 rounded-xl text-sm font-semibold cursor-pointer">추가</button>
+          </form>
+
+          <ul id="todo-list" class="space-y-2 max-h-56 overflow-y-auto pr-1"></ul>
+        </section>
+
+        <!-- Scratchpad Memo Card -->
+        <section class="glass-card p-6 flex-1 flex flex-col">
+          <div class="flex items-center justify-between mb-3">
+            <h2 class="text-lg font-bold">📝 퀵 스크래치패드</h2>
+            <span id="memo-status" class="text-xs" style="color: var(--text-sub);">자동 저장됨</span>
+          </div>
+          <textarea id="memo-area" oninput="saveMemo()" placeholder="떠오르는 아이디어나 작업 메모를 자유롭게 적어두세요..." class="custom-input w-full flex-1 min-h-[160px] p-4 rounded-xl text-sm resize-none leading-relaxed"></textarea>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <footer class="w-full max-w-6xl mx-auto mt-8 pt-4 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between text-xs gap-2" style="color: var(--text-sub);">
+    <span id="clock-display" class="mono">00:00:00</span>
+    <span>Vibe & Focus Studio • 로컬 스토리지 자동 저장 지원</span>
+  </footer>
+
+  <script>
+    // --- Theme Management ---
+    function setTheme(theme) {
+      document.body.setAttribute('data-theme', theme);
+      localStorage.setItem('vfs_theme', theme);
+      document.querySelectorAll('.theme-btn').forEach(btn => btn.classList.remove('active'));
+      const activeBtn = document.getElementById('btn-' + theme);
+      if (activeBtn) activeBtn.classList.add('active');
+    }
+
+    const savedTheme = localStorage.getItem('vfs_theme') || 'dawn';
+    setTheme(savedTheme);
+
+    // --- Live Clock ---
+    function updateClock() {
+      const now = new Date();
+      document.getElementById('clock-display').textContent = now.toLocaleTimeString('ko-KR', { hour12: false });
+    }
+    setInterval(updateClock, 1000);
+    updateClock();
+
+    // --- Pomodoro Timer ---
+    let mode = 'focus';
+    let timeLeft = 25 * 60;
+    let timerInterval = null;
+    let isRunning = false;
+
+    function formatTime(sec) {
+      const m = Math.floor(sec / 60).toString().padStart(2, '0');
+      const s = (sec % 60).toString().padStart(2, '0');
+      return `${m}:${s}`;
+    }
+
+    function updateTimerUI() {
+      document.getElementById('timer-display').textContent = formatTime(timeLeft);
+      document.title = `${formatTime(timeLeft)} - Vibe & Focus`;
+    }
+
+    function switchMode(newMode) {
+      pauseTimer();
+      mode = newMode;
+      timeLeft = mode === 'focus' ? 25 * 60 : 5 * 60;
+      document.getElementById('mode-focus').className = mode === 'focus'
+        ? 'px-3 py-1 rounded-full text-xs font-semibold accent-btn cursor-pointer'
+        : 'px-3 py-1 rounded-full text-xs font-semibold glass-card cursor-pointer';
+      document.getElementById('mode-break').className = mode === 'break'
+        ? 'px-3 py-1 rounded-full text-xs font-semibold accent-btn cursor-pointer'
+        : 'px-3 py-1 rounded-full text-xs font-semibold glass-card cursor-pointer';
+      document.getElementById('timer-status').textContent = mode === 'focus'
+        ? '집중 모드입니다. 한 번에 하나의 목표에만 몰입해 보세요.'
+        : '휴식 모드입니다. 스트레칭을 하며 눈을 쉬게 해주세요.';
+      updateTimerUI();
+    }
+
+    function toggleTimer() {
+      if (isRunning) {
+        pauseTimer();
+      } else {
+        startTimer();
+      }
+    }
+
+    function startTimer() {
+      isRunning = true;
+      document.getElementById('start-btn').textContent = '일시정지';
+      document.getElementById('timer-status').textContent = mode === 'focus' ? '🔥 깊이 몰입하는 중...' : '🌿 편안하게 휴식 중...';
+      timerInterval = setInterval(() => {
+        if (timeLeft > 0) {
+          timeLeft--;
+          updateTimerUI();
+        } else {
+          pauseTimer();
+          playChime();
+          document.getElementById('timer-status').textContent = '🎉 세션이 완료되었습니다!';
+        }
+      }, 1000);
+    }
+
+    function pauseTimer() {
+      isRunning = false;
+      clearInterval(timerInterval);
+      document.getElementById('start-btn').textContent = '시작';
+    }
+
+    function resetTimer() {
+      pauseTimer();
+      timeLeft = mode === 'focus' ? 25 * 60 : 5 * 60;
+      document.getElementById('timer-status').textContent = '타이머가 초기화되었습니다.';
+      updateTimerUI();
+    }
+
+    // --- Web Audio API Synthesizer ---
+    let audioCtx = null;
+    const soundNodes = {};
+
+    function initAudio() {
+      if (!audioCtx) {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      }
+      if (audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+    }
+
+    function playChime() {
+      initAudio();
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(523.25, audioCtx.currentTime);
+      osc.frequency.exponentialRampToValueAtTime(1046.5, audioCtx.currentTime + 0.4);
+      gain.gain.setValueAtTime(0.25, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 1.2);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start();
+      osc.stop(audioCtx.currentTime + 1.2);
+    }
+
+    function createNoiseNode(type) {
+      const bufferSize = 2 * audioCtx.sampleRate;
+      const noiseBuffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+      const output = noiseBuffer.getChannelData(0);
+
+      if (type === 'rain') {
+        let b0 = 0, b1 = 0, b2 = 0, b3 = 0, b4 = 0, b5 = 0, b6 = 0;
+        for (let i = 0; i < bufferSize; i++) {
+          const white = Math.random() * 2 - 1;
+          b0 = 0.99886 * b0 + white * 0.0555179;
+          b1 = 0.99332 * b1 + white * 0.0750759;
+          b2 = 0.96900 * b2 + white * 0.1538520;
+          b3 = 0.86650 * b3 + white * 0.3104856;
+          b4 = 0.55000 * b4 + white * 0.5329522;
+          b5 = -0.7616 * b5 - white * 0.0168980;
+          output[i] = (b0 + b1 + b2 + b3 + b4 + b5 + b6 + white * 0.5362) * 0.04;
+          b6 = white * 0.115926;
+        }
+      } else if (type === 'wave') {
+        let lastOut = 0.0;
+        for (let i = 0; i < bufferSize; i++) {
+          const white = Math.random() * 2 - 1;
+          output[i] = (lastOut + (0.02 * white)) / 1.02;
+          lastOut = output[i];
+          output[i] *= 0.25;
+        }
+      } else if (type === 'fire') {
+        for (let i = 0; i < bufferSize; i++) {
+          const r = Math.random();
+          output[i] = r > 0.996 ? (Math.random() * 2 - 1) * 0.6 : (Math.random() * 2 - 1) * 0.015;
+        }
+      }
+
+      const source = audioCtx.createBufferSource();
+      source.buffer = noiseBuffer;
+      source.loop = true;
+
+      const filter = audioCtx.createBiquadFilter();
+      if (type === 'rain') {
+        filter.type = 'lowpass';
+        filter.frequency.value = 1200;
+      } else if (type === 'wave') {
+        filter.type = 'lowpass';
+        filter.frequency.value = 450;
+      } else {
+        filter.type = 'bandpass';
+        filter.frequency.value = 1500;
+      }
+
+      const gainNode = audioCtx.createGain();
+      gainNode.gain.value = 0;
+
+      source.connect(filter);
+      filter.connect(gainNode);
+      gainNode.connect(audioCtx.destination);
+      source.start();
+
+      if (type === 'wave') {
+        const lfo = audioCtx.createOscillator();
+        const lfoGain = audioCtx.createGain();
+        lfo.frequency.value = 0.12;
+        lfoGain.gain.value = 0.15;
+        lfo.connect(lfoGain);
+        lfoGain.connect(gainNode.gain);
+        lfo.start();
+      }
+
+      return gainNode;
+    }
+
+    function updateSound(type, val) {
+      document.getElementById('label-' + type).textContent = val + '%';
+      const volume = val / 100;
+      if (volume > 0) {
+        initAudio();
+        if (!soundNodes[type]) {
+          soundNodes[type] = createNoiseNode(type);
+        }
+        soundNodes[type].gain.setTargetAtTime(volume * 0.8, audioCtx.currentTime, 0.05);
+      } else if (soundNodes[type]) {
+        soundNodes[type].gain.setTargetAtTime(0, audioCtx.currentTime, 0.05);
+      }
+    }
+
+    function stopAllSounds() {
+      ['rain', 'wave', 'fire'].forEach(type => {
+        document.getElementById('vol-' + type).value = 0;
+        updateSound(type, 0);
+      });
+    }
+
+    // --- Todo List (LocalStorage) ---
+    let todos = JSON.parse(localStorage.getItem('vfs_todos') || '[]');
+
+    function saveTodos() {
+      localStorage.setItem('vfs_todos', JSON.stringify(todos));
+      renderTodos();
+    }
+
+    function addTodo(e) {
+      e.preventDefault();
+      const input = document.getElementById('todo-input');
+      const text = input.value.trim();
+      if (!text) return;
+      todos.push({ id: Date.now(), text, done: false });
+      input.value = '';
+      saveTodos();
+    }
+
+    function toggleTodo(id) {
+      todos = todos.map(t => t.id === id ? { ...t, done: !t.done } : t);
+      saveTodos();
+    }
+
+    function deleteTodo(id) {
+      todos = todos.filter(t => t.id !== id);
+      saveTodos();
+    }
+
+    function renderTodos() {
+      const list = document.getElementById('todo-list');
+      list.innerHTML = '';
+      todos.forEach(todo => {
+        const li = document.createElement('li');
+        li.className = 'flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-xl glass-card text-sm';
+        li.innerHTML = `
+          <label class="flex items-center gap-3 flex-1 cursor-pointer">
+            <input type="checkbox" ${todo.done ? 'checked' : ''} onchange="toggleTodo(${todo.id})" class="w-4 h-4 rounded cursor-pointer">
+            <span class="${todo.done ? 'line-through opacity-50' : ''}">${todo.text.replace(/</g, '&lt;')}</span>
+          </label>
+          <button onclick="deleteTodo(${todo.id})" class="text-xs opacity-60 hover:opacity-100 px-2 py-1 cursor-pointer">✕</button>
+        `;
+        list.appendChild(li);
+      });
+      const doneCount = todos.filter(t => t.done).length;
+      document.getElementById('todo-count').textContent = `${doneCount} / ${todos.length} 완료`;
+    }
+    renderTodos();
+
+    // --- Memo Scratchpad (LocalStorage) ---
+    const memoArea = document.getElementById('memo-area');
+    memoArea.value = localStorage.getItem('vfs_memo') || '';
+
+    function saveMemo() {
+      localStorage.setItem('vfs_memo', memoArea.value);
+      const status = document.getElementById('memo-status');
+      status.textContent = '저장 중...';
+      clearTimeout(window.memoTimeout);
+      window.memoTimeout = setTimeout(() => {
+        status.textContent = '자동 저장됨';
+      }, 400);
+    }
+  </script>
+</body>
+</html>
